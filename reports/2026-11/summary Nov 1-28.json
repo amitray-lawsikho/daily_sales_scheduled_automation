@@ -1,0 +1,20 @@
+{
+  "month_key": "2026-11",
+  "N": 28,
+  "D": 30,
+  "period": "Nov 1-28, 2026",
+  "prev_period": "Oct 1-28",
+  "generated": "29 Nov 2026",
+  "segments": {
+    "Team Uzair": {
+      "pdf": "reports/2026-11/MTD Report Nov 1-28 - Team Uzair.pdf",
+      "revenue": 9301718.33,
+      "prev_revenue": 11049953.27,
+      "vs_prev_pct": -15.8,
+      "achievement_pct": 48,
+      "enrollments": 193,
+      "prev_enrollments": 233,
+      "pending": 1574353.0
+    }
+  }
+}
