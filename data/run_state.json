@@ -2,6 +2,7 @@
   "2026-11": {
     "anomaly_keys": [
       "dup_same:1",
+      "restate:0.0:1:2026-11-28:3",
       "txtfee:3:44427.0",
       "unplaced:Team Karman Kaur:Team Karman Kaur"
     ],
@@ -11,8 +12,8 @@
       99
     ],
     "last_run": {
-      "N": 28,
-      "generated": "29 Nov 2026",
+      "N": 29,
+      "generated": "30 Nov 2026",
       "segments": [
         "Team Uzair"
       ]
