@@ -106,8 +106,11 @@ def bullets(seg, S):
         risk += " Teams under 50%: " + ', '.join(f"{r.team} {r.ach * 100:.0f}%" for r in lowbooks.itertuples()) + '.'
     out.append(('Risk', risk))
     pe = C[C.pend > 0].sort_values('pend', ascending=False).head(4)
-    out.append(('Recovery lever', f"Roster pending revenue is **{rs(t['pend'])}** (current + previous month, not comparable MoM). Top holders: "
-                + ', '.join(f"{r.caller} {rs(r.pend)}" for r in pe.itertuples()) + '.'))
+    if len(pe):
+        out.append(('Recovery lever', f"Roster pending revenue is **{rs(t['pend'])}** (current + previous month, not comparable MoM). Top holders: "
+                    + ', '.join(f"{r.caller} {rs(r.pend)}" for r in pe.itertuples()) + '.'))
+    else:
+        out.append(('Recovery lever', f"No pending revenue is loaded on the {CM} roster yet."))
     if FULL:
         care = (f"This is the complete {CM} month (1-{D}); the comparison months are cut at day {N} for a like-for-like window"
                 f" ({PM} has {31 if PM in ('Jan','Mar','May','Jul','Aug','Oct','Dec') else 30} days).")
