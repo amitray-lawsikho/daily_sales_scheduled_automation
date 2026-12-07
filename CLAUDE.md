@@ -80,7 +80,15 @@ uploaded to Drive › Team Uzair Performance (Amit) › Daily Sales Check. Data 
   is the dashboards' own refresh call. `output/` holds phone numbers and is git-ignored.
 - Test: `python -m dsc run --offline <folder saved with --save>`; `python -m dsc.schedule --today <date>`.
 
+## Drive → Zoho copy (`migrate/`, Amit 7 Dec 2026)
+
+The company moves to Zoho. `.github/workflows/drive_to_zoho.yml` (started by hand) copies a Google Drive folder tree into a
+Zoho WorkDrive folder with `migrate/drive_to_zoho.py`: Sheets/Docs/Slides as xlsx/docx/pptx (the team folder converts them to
+Zoho formats), other files as they are, shortcuts to files copy the file, Forms and folder shortcuts are listed. Re-runs skip
+names already there. Zoho: Self Client secrets ZOHO_CLIENT_ID / ZOHO_CLIENT_SECRET plus a one-time grant code per run (input,
+masked). First folder: Drive "Amit *_^" (19xy1wEzQiHWw7J4sx_bjm2iPKE1Dao-V) -> team folder "Amit *_^" (6n9li3ba6997693a141cb8c7aea2d2cbcc6bc).
+
 ## Secrets
 
 Only as GitHub secrets: `CALL_SUPABASE_KEY`, `REV_SUPABASE_KEY`, `LSQ_HOST`, `LSQ_ACCESS_KEY`, `LSQ_SECRET_KEY`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`,
-`GOOGLE_OAUTH_REFRESH_TOKEN` (or `GOOGLE_SERVICE_ACCOUNT_JSON`). Never print, commit or paste them.
+`GOOGLE_OAUTH_REFRESH_TOKEN` (or `GOOGLE_SERVICE_ACCOUNT_JSON`), `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`. Never print, commit or paste them.

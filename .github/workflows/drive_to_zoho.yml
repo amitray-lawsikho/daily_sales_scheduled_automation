@@ -1,0 +1,55 @@
+name: Drive to Zoho copy
+# Copies a Google Drive folder tree into a Zoho WorkDrive folder (Amit, 7 Dec 2026). Started by hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      drive_folder:
+        description: Google Drive folder id
+        required: true
+      zoho_folder:
+        description: Zoho WorkDrive folder or team folder id (not needed for a dry run)
+        required: false
+        default: ""
+      dry_run:
+        description: "true = only list what would be copied"
+        required: false
+        default: "false"
+      grant_code:
+        description: One-time Zoho grant code from the Self Client (not needed for a dry run)
+        required: false
+        default: ""
+concurrency:
+  group: drive-to-zoho
+  cancel-in-progress: false
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Mask the grant code
+        run: |
+          code="$(jq -r '.inputs.grant_code // ""' "$GITHUB_EVENT_PATH")"
+          [ -n "$code" ] && echo "::add-mask::$code"
+          echo "ok"
+      - name: Copy
+        env:
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+          ZOHO_CLIENT_ID: ${{ secrets.ZOHO_CLIENT_ID }}
+          ZOHO_CLIENT_SECRET: ${{ secrets.ZOHO_CLIENT_SECRET }}
+          ZOHO_GRANT_CODE: ${{ inputs.grant_code }}
+        run: >-
+          python -m migrate.drive_to_zoho --drive-folder "${{ inputs.drive_folder }}"
+          --zoho-folder "${{ inputs.zoho_folder }}" --dry-run "${{ inputs.dry_run }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copy-report
+          path: copy_report.csv
+          if-no-files-found: ignore
