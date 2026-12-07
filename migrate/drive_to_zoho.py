@@ -150,9 +150,18 @@ def values_only(path, google_values):
     gets the value Google shows now (or, for an Excel file, the value Excel saved), formatting kept."""
     from openpyxl.worksheet.formula import ArrayFormula, DataTableFormula
     import io
+    import warnings
     raw = open(path, "rb").read()   # read as bytes: openpyxl refuses a path without an .xlsx extension
-    wb = openpyxl.load_workbook(io.BytesIO(raw))
-    cached = None if google_values is not None else openpyxl.load_workbook(io.BytesIO(raw), data_only=True)
+    with warnings.catch_warnings():
+        # a big number (a phone) in a date-formatted cell is not a date: openpyxl turns it into #VALUE!,
+        # which is put right below from Google's own value (Amit, 7 Dec 2026)
+        warnings.simplefilter("ignore")
+        wb = openpyxl.load_workbook(io.BytesIO(raw))
+        cached = None if google_values is not None else openpyxl.load_workbook(io.BytesIO(raw), data_only=True)
+    if google_values is None and not any(
+            isinstance(c.value, (ArrayFormula, DataTableFormula)) or (isinstance(c.value, str) and c.value.startswith("="))
+            for ws in wb.worksheets for row in ws.iter_rows() for c in row):
+        return   # an Excel file with no formulas goes across untouched
     for ws in wb.worksheets:
         vals = (google_values or {}).get(ws.title, [])
         cws = cached[ws.title] if cached is not None else None
@@ -167,6 +176,12 @@ def values_only(path, google_values):
                         c.value = vals[r][k] if r < len(vals) and k < len(vals[r]) else None
                     if c.value == "":
                         c.value = None
+                elif c.data_type == "e" and google_values is not None:   # see the note above
+                    r, k = c.row - 1, c.column - 1
+                    gv = vals[r][k] if r < len(vals) and k < len(vals[r]) else None
+                    if gv not in (None, "") and not (isinstance(gv, str) and gv.startswith("#")):
+                        c.value = gv
+                        c.number_format = "General"
         # array results that spill into cells the export left empty
         if google_values is not None:
             for r, line in enumerate(vals, start=1):
