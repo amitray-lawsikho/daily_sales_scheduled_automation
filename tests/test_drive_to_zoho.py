@@ -32,3 +32,17 @@ class ValuesOnly(unittest.TestCase):
         w = openpyxl.load_workbook(p)["T"]
         self.assertEqual([[c.value for c in r] for r in w.iter_rows()], [[5, 5], [10, 10], [None, "x"]])
         self.assertEqual(w["A1"].number_format, "0.00")
+
+
+class Notebook(unittest.TestCase):
+    def test_py(self):
+        import json
+        import os
+        import tempfile
+
+        from migrate.drive_to_zoho import notebook_to_py
+        p = os.path.join(tempfile.mkdtemp(), "n")
+        json.dump({"cells": [{"cell_type": "markdown", "source": ["# Title\n", "note"]},
+                             {"cell_type": "code", "source": ["x = 1\n", "print(x)"], "outputs": [{"text": "1"}]}]}, open(p, "w"))
+        self.assertEqual(notebook_to_py(p, "Report.ipynb"), "Report.py")
+        self.assertEqual(open(p).read(), "# %% [markdown]\n# # Title\n# note\n\n# %%\nx = 1\nprint(x)\n")

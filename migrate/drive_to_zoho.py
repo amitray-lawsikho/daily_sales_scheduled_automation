@@ -114,11 +114,35 @@ class Drive:
         with open(path, "wb") as fh:
             for chunk in r.iter_content(1 << 20):
                 fh.write(chunk)
-        if mt == SHEET_MIME:
+        if mt == "application/vnd.google.colaboratory" or name.lower().endswith(".ipynb"):
+            name = notebook_to_py(path, name)
+        elif mt == SHEET_MIME:
             values_only(path, self.sheet_values(f["id"]))
         elif name.lower().endswith((".xlsx", ".xlsm")):
             values_only(path, None)
         return name
+
+
+def notebook_to_py(path, name):
+    """A Colab / Jupyter notebook as a plain .py file (Amit, 7 Dec 2026): code cells as they are, text cells as
+    comments, outputs left out. Returns the new name."""
+    import json
+    with open(path, encoding="utf-8") as fh:
+        nb = json.load(fh)
+    out = []
+    for cell in nb.get("cells", []):
+        src = cell.get("source", "")
+        src = "".join(src) if isinstance(src, list) else str(src)
+        if not src.strip():
+            continue
+        if cell.get("cell_type") == "code":
+            out.append("# %%\n" + src.rstrip() + "\n")
+        else:
+            out.append("# %% [markdown]\n" + "\n".join("# " + line for line in src.rstrip().splitlines()) + "\n")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(out))
+    base = name[:-6] if name.lower().endswith(".ipynb") else name
+    return base + ".py"
 
 
 def values_only(path, google_values):

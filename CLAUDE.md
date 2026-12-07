@@ -83,7 +83,7 @@ uploaded to Drive › Team Uzair Performance (Amit) › Daily Sales Check. Data 
 ## Drive → Zoho copy (`migrate/`, Amit 7 Dec 2026)
 
 The company moves to Zoho. `.github/workflows/drive_to_zoho.yml` (started by hand) copies a Google Drive folder tree into a
-Zoho WorkDrive folder with `migrate/drive_to_zoho.py`: Sheets/Docs/Slides as xlsx/docx/pptx, every sheet pasted as values (no formulas; Amit 7 Dec 2026) (the team folder converts them to
+Zoho WorkDrive folder with `migrate/drive_to_zoho.py`: Sheets/Docs/Slides as xlsx/docx/pptx, every sheet pasted as values (no formulas) and Colab notebooks as plain .py files (Amit 7 Dec 2026) (the team folder converts them to
 Zoho formats), other files as they are, shortcuts copy what they point to, Forms are listed. Re-runs skip
 names already there. Zoho: Self Client secrets ZOHO_CLIENT_ID / ZOHO_CLIENT_SECRET plus a one-time grant code per run (input,
 masked). First folder: Drive "Amit *_^" (19xy1wEzQiHWw7J4sx_bjm2iPKE1Dao-V) -> team folder "Amit *_^" (6n9li3ba6997693a141cb8c7aea2d2cbcc6bc).
