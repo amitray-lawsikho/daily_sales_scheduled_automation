@@ -149,8 +149,10 @@ def values_only(path, google_values):
     """Paste-as-values (Amit, 7 Dec 2026: formulas pointing at other Google files broke in Zoho): every formula cell
     gets the value Google shows now (or, for an Excel file, the value Excel saved), formatting kept."""
     from openpyxl.worksheet.formula import ArrayFormula, DataTableFormula
-    wb = openpyxl.load_workbook(path)
-    cached = None if google_values is not None else openpyxl.load_workbook(path, data_only=True)
+    import io
+    raw = open(path, "rb").read()   # read as bytes: openpyxl refuses a path without an .xlsx extension
+    wb = openpyxl.load_workbook(io.BytesIO(raw))
+    cached = None if google_values is not None else openpyxl.load_workbook(io.BytesIO(raw), data_only=True)
     for ws in wb.worksheets:
         vals = (google_values or {}).get(ws.title, [])
         cws = cached[ws.title] if cached is not None else None

@@ -24,7 +24,7 @@ class ValuesOnly(unittest.TestCase):
         from openpyxl.worksheet.formula import ArrayFormula
 
         from migrate.drive_to_zoho import values_only
-        p = os.path.join(tempfile.mkdtemp(), "t.xlsx")
+        p = os.path.join(tempfile.mkdtemp(), "f")   # no extension, as in the job
         wb = openpyxl.Workbook(); ws = wb.active; ws.title = "T"
         ws["A1"] = 5; ws["A2"] = "=A1*2"; ws["B1"] = ArrayFormula("B1:B2", "=A1:A2"); ws["A1"].number_format = "0.00"
         wb.save(p)
