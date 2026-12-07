@@ -16,7 +16,9 @@ import os
 import re
 import sys
 import tempfile
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.parse
 
 import openpyxl
@@ -273,12 +275,14 @@ def main():
                               os.environ["ZOHO_GRANT_CODE"].strip())
     log, stats = [], {"copied": 0, "skipped (already there)": 0, "not copied": 0, "folders": 0, "bytes": 0}
     tmp = tempfile.mkdtemp()
+    lock = threading.Lock()
     seen = {a.drive_folder}
 
     def walk(gid, zid, path):
         kids = sorted(g.children(gid), key=lambda f: (f["mimeType"] != FOLDER, f["name"].lower()))
         have = {} if dry else z.names(zid)
         have_stems = {stem(k) for k in have}
+        jobs = []
         for f in kids:
             mt, where = f["mimeType"], f"{path}/{f['name']}"
             try:
@@ -312,22 +316,40 @@ def main():
                     log.append((where, "would copy", "")); stats["copied"] += 1
                     stats["bytes"] += int(f.get("size") or 0)
                     continue
-                p = os.path.join(tmp, "f")
-                name = g.download(f, p)
-                base, n = name, 2
-                while stem(name) in have_stems:   # two Drive files with one name in the same folder
-                    root, dot, ext = base.rpartition(".")
-                    name = f"{root} ({n}).{ext}" if dot else f"{base} ({n})"; n += 1
-                have_stems.add(stem(name))
-                stats["bytes"] += os.path.getsize(p)
-                z.upload(zid, name, p)
-                os.remove(p)
-                log.append((where, "copied", name)); stats["copied"] += 1
-                if stats["copied"] % 25 == 0:
-                    print(f"{stats['copied']} files copied, {stats['bytes'] / 1e6:,.0f} MB", flush=True)
+                jobs.append((f, where))
             except Exception as e:  # one bad file never stops the copy
-                log.append((where, "not copied", str(e)[:200])); stats["not copied"] += 1
+                with lock:
+                    log.append((where, "not copied", str(e)[:200])); stats["not copied"] += 1
                 print(f"NOT COPIED {where}: {str(e)[:200]}", flush=True)
+
+        def copy_one(job):   # 4 files at a time (Amit, 7 Dec 2026: one at a time was too slow)
+            f, where = job
+            p = os.path.join(tmp, f"f{threading.get_ident()}")
+            try:
+                name = g.download(f, p)
+                with lock:
+                    base, n = name, 2
+                    while stem(name) in have_stems:   # two Drive files with one name in the same folder
+                        root, dot, ext = base.rpartition(".")
+                        name = f"{root} ({n}).{ext}" if dot else f"{base} ({n})"; n += 1
+                    have_stems.add(stem(name))
+                size = os.path.getsize(p)
+                z.upload(zid, name, p)
+                with lock:
+                    log.append((where, "copied", name)); stats["copied"] += 1; stats["bytes"] += size
+                    if stats["copied"] % 25 == 0:
+                        print(f"{stats['copied']} files copied, {stats['bytes'] / 1e6:,.0f} MB", flush=True)
+            except Exception as e:  # one bad file never stops the copy
+                with lock:
+                    log.append((where, "not copied", str(e)[:200])); stats["not copied"] += 1
+                print(f"NOT COPIED {where}: {str(e)[:200]}", flush=True)
+            finally:
+                if os.path.exists(p):
+                    os.remove(p)
+
+        if jobs:
+            with ThreadPoolExecutor(4) as pool:
+                list(pool.map(copy_one, jobs))
 
     walk(a.drive_folder, a.zoho_folder, "")
     with open("copy_report.csv", "w", newline="") as fh:
