@@ -19,6 +19,7 @@ import tempfile
 import time
 import urllib.parse
 
+import openpyxl
 import requests
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -34,6 +35,8 @@ EXPORT = {  # Google type -> (export mime, extension)
     "application/vnd.google-apps.drawing": ("application/pdf", ".pdf"),
     "application/vnd.google-apps.script": ("application/vnd.google-apps.script+json", ".json"),
 }
+SHEETS = "https://sheets.googleapis.com/v4/spreadsheets/"
+SHEET_MIME = "application/vnd.google-apps.spreadsheet"
 SIMPLE_MAX = 240 * 1024 * 1024  # bigger files go through WorkDrive's stream upload
 
 
@@ -71,6 +74,26 @@ class Drive:
         r.raise_for_status()
         return r.json()
 
+    def sheet_values(self, sid):
+        """Every tab's values as Google shows them now (dates as serial numbers, so the cell format still applies)."""
+        r = self.s.get(SHEETS + sid, params={"fields": "sheets.properties.title"})
+        r.raise_for_status()
+        titles = [t["properties"]["title"] for t in r.json().get("sheets", [])]
+        out = {}
+        for i in range(0, len(titles), 20):
+            part = titles[i:i + 20]
+            for k in range(5):
+                r = self.s.get(SHEETS + sid + "/values:batchGet", params={
+                    "ranges": ["'" + t.replace("'", "''") + "'" for t in part], "valueRenderOption": "UNFORMATTED_VALUE",
+                    "dateTimeRenderOption": "SERIAL_NUMBER"})
+                if r.status_code != 429:
+                    break
+                time.sleep(20 * (k + 1))
+            r.raise_for_status()
+            for t, vr in zip(part, r.json().get("valueRanges", [])):
+                out[t] = vr.get("values", [])
+        return out
+
     def download(self, f, path):
         """Write the file to path; returns the file name to use in Zoho."""
         mt = f["mimeType"]
@@ -91,7 +114,40 @@ class Drive:
         with open(path, "wb") as fh:
             for chunk in r.iter_content(1 << 20):
                 fh.write(chunk)
+        if mt == SHEET_MIME:
+            values_only(path, self.sheet_values(f["id"]))
+        elif name.lower().endswith((".xlsx", ".xlsm")):
+            values_only(path, None)
         return name
+
+
+def values_only(path, google_values):
+    """Paste-as-values (Amit, 7 Dec 2026: formulas pointing at other Google files broke in Zoho): every formula cell
+    gets the value Google shows now (or, for an Excel file, the value Excel saved), formatting kept."""
+    from openpyxl.worksheet.formula import ArrayFormula, DataTableFormula
+    wb = openpyxl.load_workbook(path)
+    cached = None if google_values is not None else openpyxl.load_workbook(path, data_only=True)
+    for ws in wb.worksheets:
+        vals = (google_values or {}).get(ws.title, [])
+        cws = cached[ws.title] if cached is not None else None
+        for row in ws.iter_rows():
+            for c in row:
+                v = c.value
+                if isinstance(v, (ArrayFormula, DataTableFormula)) or (isinstance(v, str) and v.startswith("=")):
+                    if cws is not None:
+                        c.value = cws.cell(row=c.row, column=c.column).value
+                    else:
+                        r, k = c.row - 1, c.column - 1
+                        c.value = vals[r][k] if r < len(vals) and k < len(vals[r]) else None
+                    if c.value == "":
+                        c.value = None
+        # array results that spill into cells the export left empty
+        if google_values is not None:
+            for r, line in enumerate(vals, start=1):
+                for k, v in enumerate(line, start=1):
+                    if v not in ("", None) and ws.cell(row=r, column=k).value is None:
+                        ws.cell(row=r, column=k).value = v
+    wb.save(path)
 
 
 # ------------------------------------------------------------------ Zoho
