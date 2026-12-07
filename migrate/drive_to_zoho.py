@@ -59,10 +59,23 @@ class Drive:
     def __init__(self):
         self.s = google_session()
 
+    def get(self, url, **kw):  # noqa
+        """GET with waits on Google's per-minute limits and short outages (Amit, 7 Dec 2026: 95 sheets hit 429)."""
+        for i in range(8):
+            try:
+                r = self.s.get(url, timeout=300, **kw)
+            except requests.RequestException:
+                if i == 7:
+                    raise
+                time.sleep(min(120, 10 * 2 ** i)); continue
+            if r.status_code not in (429, 500, 502, 503, 504) or i == 7:
+                return r
+            time.sleep(min(120, 10 * 2 ** i))
+
     def children(self, fid):
         out, tok = [], None
         while True:
-            r = self.s.get(DRIVE, params={
+            r = self.get(DRIVE, params={
                 "q": f"'{fid}' in parents and trashed = false", "pageSize": 1000, "pageToken": tok,
                 "fields": "nextPageToken, files(id, name, mimeType, size, shortcutDetails, exportLinks)",
                 "supportsAllDrives": "true", "includeItemsFromAllDrives": "true"})
@@ -72,25 +85,21 @@ class Drive:
                 return out
 
     def meta(self, fid):
-        r = self.s.get(f"{DRIVE}/{fid}", params={"fields": "id, name, mimeType, size, exportLinks", "supportsAllDrives": "true"})
+        r = self.get(f"{DRIVE}/{fid}", params={"fields": "id, name, mimeType, size, exportLinks", "supportsAllDrives": "true"})
         r.raise_for_status()
         return r.json()
 
     def sheet_values(self, sid):
         """Every tab's values as Google shows them now (dates as serial numbers, so the cell format still applies)."""
-        r = self.s.get(SHEETS + sid, params={"fields": "sheets.properties.title"})
+        r = self.get(SHEETS + sid, params={"fields": "sheets.properties.title"})
         r.raise_for_status()
         titles = [t["properties"]["title"] for t in r.json().get("sheets", [])]
         out = {}
         for i in range(0, len(titles), 20):
             part = titles[i:i + 20]
-            for k in range(5):
-                r = self.s.get(SHEETS + sid + "/values:batchGet", params={
-                    "ranges": ["'" + t.replace("'", "''") + "'" for t in part], "valueRenderOption": "UNFORMATTED_VALUE",
-                    "dateTimeRenderOption": "SERIAL_NUMBER"})
-                if r.status_code != 429:
-                    break
-                time.sleep(20 * (k + 1))
+            r = self.get(SHEETS + sid + "/values:batchGet", params={
+                "ranges": ["'" + t.replace("'", "''") + "'" for t in part], "valueRenderOption": "UNFORMATTED_VALUE",
+                "dateTimeRenderOption": "SERIAL_NUMBER"})
             r.raise_for_status()
             for t, vr in zip(part, r.json().get("valueRanges", [])):
                 out[t] = vr.get("values", [])
@@ -102,15 +111,15 @@ class Drive:
         if mt in EXPORT:
             emime, ext = EXPORT[mt]
             name = clean(f["name"]) + ("" if f["name"].lower().endswith(ext) else ext)
-            r = self.s.get(f"{DRIVE}/{f['id']}/export", params={"mimeType": emime}, stream=True)
+            r = self.get(f"{DRIVE}/{f['id']}/export", params={"mimeType": emime}, stream=True)
             if r.status_code == 403 and "exportSizeLimitExceeded" in r.text:   # over 10 MB: use the export link
                 link = (f.get("exportLinks") or self.meta(f["id"]).get("exportLinks") or {}).get(emime)
                 if not link:
                     raise RuntimeError("too big to export and no export link")
-                r = self.s.get(link, stream=True)
+                r = self.get(link, stream=True)
         else:
             name = clean(f["name"])
-            r = self.s.get(f"{DRIVE}/{f['id']}", params={"alt": "media", "supportsAllDrives": "true"}, stream=True)
+            r = self.get(f"{DRIVE}/{f['id']}", params={"alt": "media", "supportsAllDrives": "true"}, stream=True)
         if r.status_code >= 300:
             raise RuntimeError(f"Google {r.status_code}: {r.text[:200]}")
         with open(path, "wb") as fh:
@@ -119,7 +128,11 @@ class Drive:
         if mt == "application/vnd.google.colaboratory" or name.lower().endswith(".ipynb"):
             name = notebook_to_py(path, name)
         elif mt == SHEET_MIME:
-            values_only(path, self.sheet_values(f["id"]))
+            vals = self.sheet_values(f["id"])
+            try:
+                values_only(path, vals)
+            except Exception:   # Google's file has characters the Excel reader rejects: values only, no formatting
+                plain_workbook(path, vals)
         elif name.lower().endswith((".xlsx", ".xlsm")):
             values_only(path, None)
         return name
@@ -145,6 +158,21 @@ def notebook_to_py(path, name):
         fh.write("\n".join(out))
     base = name[:-6] if name.lower().endswith(".ipynb") else name
     return base + ".py"
+
+
+def plain_workbook(path, google_values):
+    """A workbook of the values alone, one tab per Google tab, for files the reader cannot open."""
+    import re as _re
+    wb = openpyxl.Workbook()
+    wb.remove(wb.active)
+    bad = _re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+    for title, rows in google_values.items():
+        ws = wb.create_sheet(_re.sub(r"[\\/*?:\[\]]", "-", title)[:31] or "Sheet")
+        for row in rows:
+            ws.append([bad.sub("", v) if isinstance(v, str) else v for v in row])
+    if not wb.worksheets:
+        wb.create_sheet("Sheet")
+    wb.save(path)
 
 
 def values_only(path, google_values):
