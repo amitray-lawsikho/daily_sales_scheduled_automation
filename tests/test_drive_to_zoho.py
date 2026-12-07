@@ -29,7 +29,8 @@ class ValuesOnly(unittest.TestCase):
         ws["A1"] = 5; ws["A2"] = "=A1*2"; ws["B1"] = ArrayFormula("B1:B2", "=A1:A2"); ws["A1"].number_format = "0.00"
         wb.save(p)
         values_only(p, {"T": [[5, 5], [10, 10], ["", "x"]]})
-        w = openpyxl.load_workbook(p)["T"]
+        import io
+        w = openpyxl.load_workbook(io.BytesIO(open(p, "rb").read()))["T"]
         self.assertEqual([[c.value for c in r] for r in w.iter_rows()], [[5, 5], [10, 10], [None, "x"]])
         self.assertEqual(w["A1"].number_format, "0.00")
 
