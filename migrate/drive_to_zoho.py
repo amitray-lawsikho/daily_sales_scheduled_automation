@@ -6,8 +6,8 @@ Zoho:   ZOHO_CLIENT_ID / ZOHO_CLIENT_SECRET (a Self Client at api-console.zoho.i
         given to the run (ZOHO_GRANT_CODE); it is exchanged at the start and the token lives only in memory.
 
 Google Sheets / Docs / Slides go across as .xlsx / .docx / .pptx (the WorkDrive team folder converts them to
-Zoho Sheet / Writer / Show), everything else as it is. A shortcut to a file copies that file under the
-shortcut's name. Forms, shortcuts to folders and other Google-only types are listed, not copied.
+Zoho Sheet / Writer / Show), everything else as it is. A shortcut copies what it points to (file or folder)
+under the shortcut's name. Forms and other Google-only types are listed, not copied.
 Safe to run again: a file or folder whose name is already in the Zoho folder is skipped.
 Prints names only, never file contents."""
 import argparse
@@ -176,6 +176,7 @@ def main():
                               os.environ["ZOHO_GRANT_CODE"].strip())
     log, stats = [], {"copied": 0, "skipped (already there)": 0, "not copied": 0, "folders": 0, "bytes": 0}
     tmp = tempfile.mkdtemp()
+    seen = {a.drive_folder}
 
     def walk(gid, zid, path):
         kids = sorted(g.children(gid), key=lambda f: (f["mimeType"] != FOLDER, f["name"].lower()))
@@ -187,11 +188,15 @@ def main():
                 if mt == SHORTCUT:
                     tid = (f.get("shortcutDetails") or {}).get("targetId")
                     tgt = g.meta(tid) if tid else None
-                    if not tgt or tgt["mimeType"] == FOLDER:
-                        log.append((where, "not copied", "shortcut to a folder (open the original)")); stats["not copied"] += 1
+                    if not tgt:
+                        log.append((where, "not copied", "shortcut to a file that is gone or not shared")); stats["not copied"] += 1
                         continue
                     f = {**tgt, "name": f["name"]}; mt = f["mimeType"]
                 if mt == FOLDER:
+                    if f["id"] in seen:   # a shortcut back to a folder already copied
+                        log.append((where, "not copied", "folder already copied elsewhere in this tree")); stats["not copied"] += 1
+                        continue
+                    seen.add(f["id"])
                     stats["folders"] += 1
                     name = clean(f["name"])
                     if dry:

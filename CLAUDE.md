@@ -84,7 +84,7 @@ uploaded to Drive › Team Uzair Performance (Amit) › Daily Sales Check. Data 
 
 The company moves to Zoho. `.github/workflows/drive_to_zoho.yml` (started by hand) copies a Google Drive folder tree into a
 Zoho WorkDrive folder with `migrate/drive_to_zoho.py`: Sheets/Docs/Slides as xlsx/docx/pptx (the team folder converts them to
-Zoho formats), other files as they are, shortcuts to files copy the file, Forms and folder shortcuts are listed. Re-runs skip
+Zoho formats), other files as they are, shortcuts copy what they point to, Forms are listed. Re-runs skip
 names already there. Zoho: Self Client secrets ZOHO_CLIENT_ID / ZOHO_CLIENT_SECRET plus a one-time grant code per run (input,
 masked). First folder: Drive "Amit *_^" (19xy1wEzQiHWw7J4sx_bjm2iPKE1Dao-V) -> team folder "Amit *_^" (6n9li3ba6997693a141cb8c7aea2d2cbcc6bc).
 
