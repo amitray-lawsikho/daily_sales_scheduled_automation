@@ -310,8 +310,8 @@ def main():
     lock = threading.Lock()
     seen = {a.drive_folder}
 
-    def walk(gid, zid, path):
-        kids = sorted(g.children(gid), key=lambda f: (f["mimeType"] != FOLDER, f["name"].lower()))
+    def walk(gid, zid, path, only=None):
+        kids = sorted(only or g.children(gid), key=lambda f: (f["mimeType"] != FOLDER, f["name"].lower()))
         have = {} if dry else z.names(zid)
         have_stems = {stem(k) for k in have}
         jobs = []
@@ -387,7 +387,12 @@ def main():
     zs = a.zoho_folder.split(",") if a.zoho_folder else []
     for i, d in enumerate(x.strip() for x in a.drive_folder.split(",")):
         seen.clear(); seen.add(d)   # each folder is copied whole, even what another copied folder shortcuts to
-        walk(d, zs[i].strip() if i < len(zs) else "", "" if "," not in a.drive_folder else f"[{i + 1}]")
+        zid, tag = zs[i].strip() if i < len(zs) else "", "" if "," not in a.drive_folder else f"[{i + 1}]"
+        m = g.meta(d)
+        if m["mimeType"] == FOLDER:
+            walk(d, zid, tag)
+        else:   # a single file (Amit, 8 Dec 2026): copied into the given Zoho folder
+            walk(None, zid, tag, only=[m])
     with open("copy_report.csv", "w", newline="") as fh:
         csv.writer(fh).writerows([("path", "result", "note")] + log)
     lines = [f"## Drive → Zoho {'(dry run)' if dry else ''}", "",
