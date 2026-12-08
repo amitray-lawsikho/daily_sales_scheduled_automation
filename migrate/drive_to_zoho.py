@@ -386,7 +386,7 @@ def main():
     # several folders in one run (one grant code): comma-separated, in the same order on both sides
     zs = a.zoho_folder.split(",") if a.zoho_folder else []
     for i, d in enumerate(x.strip() for x in a.drive_folder.split(",")):
-        seen.add(d)
+        seen.clear(); seen.add(d)   # each folder is copied whole, even what another copied folder shortcuts to
         walk(d, zs[i].strip() if i < len(zs) else "", "" if "," not in a.drive_folder else f"[{i + 1}]")
     with open("copy_report.csv", "w", newline="") as fh:
         csv.writer(fh).writerows([("path", "result", "note")] + log)
