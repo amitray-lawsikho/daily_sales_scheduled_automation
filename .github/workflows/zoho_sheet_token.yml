@@ -17,10 +17,14 @@ jobs:
           ZOHO_CLIENT_ID: ${{ secrets.ZOHO_CLIENT_ID }}
           ZOHO_CLIENT_SECRET: ${{ secrets.ZOHO_CLIENT_SECRET }}
           ZS_SETUP_TOKEN: ${{ secrets.ZS_SETUP_TOKEN }}
+          CALL_SUPABASE_KEY: ${{ secrets.CALL_SUPABASE_KEY }}
         run: |
           echo "::add-mask::$CODE"
           python3 - <<'PY'
           import json, os, urllib.request, urllib.parse
+          key = os.environ.get("ZS_SETUP_TOKEN", "").strip() or os.environ.get("CALL_SUPABASE_KEY", "").strip()
+          if not key:
+              raise SystemExit("No ZS_SETUP_TOKEN or CALL_SUPABASE_KEY secret - the code was not used")
           r = json.load(urllib.request.urlopen(urllib.request.Request("https://accounts.zoho.in/oauth/v2/token",
               data=urllib.parse.urlencode({"grant_type": "authorization_code", "code": os.environ["CODE"].strip(),
               "client_id": os.environ["ZOHO_CLIENT_ID"].strip(), "client_secret": os.environ["ZOHO_CLIENT_SECRET"].strip()}).encode())))
@@ -29,6 +33,6 @@ jobs:
           body = json.dumps({"refresh_token": r["refresh_token"], "client_id": os.environ["ZOHO_CLIENT_ID"].strip(),
                              "client_secret": os.environ["ZOHO_CLIENT_SECRET"].strip()}).encode()
           req = urllib.request.Request("https://ybkldfcilvibryoxcuvq.supabase.co/functions/v1/zoho-sheets?action=setup", data=body,
-              headers={"Content-Type": "application/json", "x-zs-token": os.environ["ZS_SETUP_TOKEN"]})
+              headers={"Content-Type": "application/json", "x-zs-token": key})
           print(urllib.request.urlopen(req).read().decode()[:200])
           PY
