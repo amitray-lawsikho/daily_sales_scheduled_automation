@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       drive_folder:
-        description: Google Drive folder id
+        description: Google Drive folder id (several, comma-separated)
         required: true
       zoho_folder:
-        description: Zoho WorkDrive folder or team folder id (not needed for a dry run)
+        description: Zoho folder id(s), same order as the Drive ids (not needed for a dry run)
         required: false
         default: ""
       dry_run:

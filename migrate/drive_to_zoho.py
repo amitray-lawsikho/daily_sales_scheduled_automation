@@ -120,6 +120,10 @@ class Drive:
         else:
             name = clean(f["name"])
             r = self.get(f"{DRIVE}/{f['id']}", params={"alt": "media", "supportsAllDrives": "true"}, stream=True)
+        if r.status_code >= 300 and mt == SHEET_MIME:
+            # Google would not export it (409 / too big): build it from the tabs' values instead
+            plain_workbook(path, self.sheet_values(f["id"]))
+            return name
         if r.status_code >= 300:
             raise RuntimeError(f"Google {r.status_code}: {r.text[:200]}")
         with open(path, "wb") as fh:
@@ -379,7 +383,11 @@ def main():
             with ThreadPoolExecutor(4) as pool:
                 list(pool.map(copy_one, jobs))
 
-    walk(a.drive_folder, a.zoho_folder, "")
+    # several folders in one run (one grant code): comma-separated, in the same order on both sides
+    zs = a.zoho_folder.split(",") if a.zoho_folder else []
+    for i, d in enumerate(x.strip() for x in a.drive_folder.split(",")):
+        seen.add(d)
+        walk(d, zs[i].strip() if i < len(zs) else "", "" if "," not in a.drive_folder else f"[{i + 1}]")
     with open("copy_report.csv", "w", newline="") as fh:
         csv.writer(fh).writerows([("path", "result", "note")] + log)
     lines = [f"## Drive → Zoho {'(dry run)' if dry else ''}", "",
