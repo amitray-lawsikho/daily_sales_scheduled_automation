@@ -1,0 +1,66 @@
+name: Zoho top-up of the Irrelevant live sheet (one-off)
+# One-off (Amit, 8 Dec 2026): the Zoho copy of "Irrelevant/Not Interested/Invalid Leads LSQ Live Sheet for all teams" was
+# taken at 10:49 IST and the live Zoho feed starts with the webhooks received from 13:08 IST. This reads the Google rows in
+# between (Combined Data: after the last copied timestamp, up to the first row the live feed already wrote) and hands them to
+# the zoho-sheets edge function, which adds them to Combined Data and to Not Interested / Irrelevant / Invalid by stage, like
+# the Apps Script. Google is only read. No row is printed: only counts.
+on:
+  workflow_dispatch:
+    inputs:
+      after_timestamp:
+        description: Last Google Timestamp already in Zoho (dd/MM/yyyy HH:mm:ss)
+        default: "08/12/2026 10:49:54"
+      stop_key:
+        description: Dedupe Key of the first row the live feed already wrote (not sent)
+        default: "1c0e2eda-b5eb-11f1-a27d-0aad1e6a24d3|2026-12-08 07:36:08|Not Interested"
+      dry_run:
+        description: Only count, do not write
+        default: "true"
+jobs:
+  topup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read Google, send to Zoho
+        env:
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+          ZS_SETUP_TOKEN: ${{ secrets.ZS_SETUP_TOKEN }}
+          AFTER: ${{ inputs.after_timestamp }}
+          STOP: ${{ inputs.stop_key }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          from datetime import datetime
+          tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", urllib.parse.urlencode({
+              "grant_type": "refresh_token", "refresh_token": os.environ["GOOGLE_OAUTH_REFRESH_TOKEN"].strip(),
+              "client_id": os.environ["GOOGLE_OAUTH_CLIENT_ID"].strip(),
+              "client_secret": os.environ["GOOGLE_OAUTH_CLIENT_SECRET"].strip()}).encode()))["access_token"]
+          sid = "1k9YB47T0RXsA2oH2yxURK2S532MzEe5k3AweYdwAjDY"
+          rng = urllib.parse.quote("'Combined Data'!A73000:M75500")
+          req = urllib.request.Request(f"https://sheets.googleapis.com/v4/spreadsheets/{sid}/values/{rng}",
+                                       headers={"Authorization": "Bearer " + tok})
+          rows = json.load(urllib.request.urlopen(req)).get("values", [])
+          fmt = "%d/%m/%Y %H:%M:%S"
+          after = datetime.strptime(os.environ["AFTER"].strip(), fmt)
+          stop = os.environ["STOP"].strip()
+          keys = [r[12] if len(r) > 12 else "" for r in rows]
+          if stop not in keys:
+              raise SystemExit("stop key not found in the window - nothing sent")
+          end = keys.index(stop)
+          def ts(r):
+              try: return datetime.strptime(r[0], fmt)
+              except Exception: return None
+          start = next((i for i, r in enumerate(rows[:end]) if ts(r) and ts(r) > after), None)
+          if start is None:
+              raise SystemExit("no rows after the given timestamp - nothing sent")
+          gap = [r + [""] * (13 - len(r)) for r in rows[start:end]]
+          print(f"gap rows: {len(gap)} (first {gap[0][0]}, last {gap[-1][0]})")
+          if os.environ["DRY"].strip().lower() == "true":
+              raise SystemExit(0)
+          body = json.dumps({"sheet": "irrelevant", "rows": gap}).encode()
+          r = urllib.request.Request("https://ybkldfcilvibryoxcuvq.supabase.co/functions/v1/zoho-sheets?action=topup", data=body,
+              headers={"Content-Type": "application/json", "x-zs-token": os.environ["ZS_SETUP_TOKEN"].strip()})
+          print(urllib.request.urlopen(r, timeout=300).read().decode()[:300])
+          PY
