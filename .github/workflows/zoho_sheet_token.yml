@@ -21,10 +21,15 @@ jobs:
         run: |
           echo "::add-mask::$CODE"
           python3 - <<'PY'
-          import json, os, urllib.request, urllib.parse
+          import json, os, urllib.request, urllib.parse, urllib.error
           key = os.environ.get("ZS_SETUP_TOKEN", "").strip() or os.environ.get("CALL_SUPABASE_KEY", "").strip()
           if not key:
               raise SystemExit("No ZS_SETUP_TOKEN or CALL_SUPABASE_KEY secret - the code was not used")
+          FN = "https://ybkldfcilvibryoxcuvq.supabase.co/functions/v1/zoho-sheets?action="
+          try:   # check the key first, so a refused key never wastes the one-time code
+              urllib.request.urlopen(urllib.request.Request(FN + "check", data=b"{}", headers={"x-zs-token": key}))
+          except urllib.error.HTTPError as e:
+              raise SystemExit(f"zoho-sheets refused the key ({e.code}) - the code was not used")
           r = json.load(urllib.request.urlopen(urllib.request.Request("https://accounts.zoho.in/oauth/v2/token",
               data=urllib.parse.urlencode({"grant_type": "authorization_code", "code": os.environ["CODE"].strip(),
               "client_id": os.environ["ZOHO_CLIENT_ID"].strip(), "client_secret": os.environ["ZOHO_CLIENT_SECRET"].strip()}).encode())))
