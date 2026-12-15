@@ -5,7 +5,7 @@ name: Zoho copy of live-sheet tabs (one-off)
 #   indore : Followup / Discovery / Roadmap Created LSQ Live Sheet of Team Indore Office -> Combined Data
 #   hp     : High priority Live Lead Transfers (Elite Counsellors) -> Sheet1, Log, Sheet8 (values; its lookups are set after)
 #   elite  : Elite Live Follow Up Sheet -> every tab in Google's order (values; BASE DATA / MIS / Pivot Table 3 / the FLP
-#            formulas are rebuilt in Zoho after). A tab name ending in * is matched by its start (names with odd characters).
+#            formulas are rebuilt in Zoho after). A tab name ending in * is matched by the text it contains (names with odd characters).
 on:
   workflow_dispatch:
     inputs:
@@ -64,7 +64,7 @@ jobs:
           titles = [x["properties"]["title"] for x in meta["sheets"]]
           for tab, rng, chunk in job["tabs"]:
               if tab.endswith("*"):
-                  tab = next(t for t in titles if t.startswith(tab[:-1]))
+                  tab = next(t for t in titles if tab[:-1] in t)
               q = urllib.parse.quote("'" + tab.replace("'", "''") + "'!" + rng)
               req = urllib.request.Request(f"https://sheets.googleapis.com/v4/spreadsheets/{job['google']}/values/{q}",
                                            headers={"Authorization": "Bearer " + tok})
