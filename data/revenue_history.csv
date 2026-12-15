@@ -6378,7 +6378,7 @@ date,caller,team,vertical,txns,fee_paid,enrollments
 2026-12-03,Sakshi Gureja,US accounting closures - Sana,Team Uzair,1,46563.0,0
 2026-12-03,Shaziya Khan,Elite,Team Uzair,1,3000.0,1
 2026-12-03,Shikha Chahar,Changemakers,Team Mayur,3,146821.29,1
-2026-12-03,Shruti Sharma,US accounting closures - Deepanshi,Team Deepanshi,1,3000.0,1
+2026-12-03,Shruti Sharma,US accounting - Central team,Central team,1,3000.0,1
 2026-12-03,Somya Sharma,US accounting closures - Sana,Team Uzair,1,50605.0,1
 2026-12-03,Swati Jha,Elite,Team Uzair,2,18000.0,1
 2026-12-03,Swati Singh,US accounting closures - Sana,Team Uzair,1,46985.0,0
@@ -6475,7 +6475,7 @@ date,caller,team,vertical,txns,fee_paid,enrollments
 2026-12-07,Rashi Bindal,Corporate law - Anas,Team Uzair,1,2000.0,1
 2026-12-07,Shaziya Khan,Elite,Team Uzair,1,50256.0,0
 2026-12-07,Shikha Chahar,Changemakers,Team Mayur,1,45600.0,0
-2026-12-07,Shruti Sharma,US accounting closures - Deepanshi,Team Deepanshi,1,92253.0,0
+2026-12-07,Shruti Sharma,US accounting - Central team,Central team,1,92253.0,0
 2026-12-07,Shweta Pal,SA - Aditya,Team Anmol,3,88590.64,1
 2026-12-07,Simran Kapoor,Corporate law - Anas,Team Uzair,1,3000.0,1
 2026-12-07,Swati Jha,Elite,Team Uzair,1,39982.05,0
@@ -6489,7 +6489,7 @@ date,caller,team,vertical,txns,fee_paid,enrollments
 2026-12-08,Akashdeep Singh,US accounting closures - Sana,Team Uzair,1,50605.0,1
 2026-12-08,Aleena Khan,SA - Shivam,Team Anmol,6,247994.51,1
 2026-12-08,Aman Saxena,US accounting closures - Sana,Team Uzair,1,3000.0,1
-2026-12-08,Anita Sharma,Corporate law - Jyoti,Team Uzair,2,6000.0,2
+2026-12-08,Anita Sharma,Corporate law - Jyoti,Team Uzair,3,46636.8,2
 2026-12-08,Ankita Srivastava,Women ai,Team Anmol,1,27036.65,0
 2026-12-08,Anurita Shukla,SA - Shivam,Team Anmol,7,327115.22,1
 2026-12-08,Ayush Sanjay Naik,Corporate law - Anas,Team Uzair,2,52912.0,1
@@ -6500,7 +6500,6 @@ date,caller,team,vertical,txns,fee_paid,enrollments
 2026-12-08,Dheeraj Rawat,SA - Aditya,Team Anmol,2,78300.0,0
 2026-12-08,Dipak Kumar Verma,Changemakers,Team Mayur,9,343851.36,1
 2026-12-08,Direct,Direct,Direct,263,37959.0,1
-2026-12-08,Direct,Lead Details not Available,Direct,1,40636.8,0
 2026-12-08,Himanshi,Changemakers,Team Mayur,2,97652.58,0
 2026-12-08,Jatin Prajapati,US accounting closures - Sana,Team Uzair,1,3000.0,1
 2026-12-08,Jyoti Kumari,Academic writing,Siddhant,1,3000.0,1
@@ -6518,9 +6517,9 @@ date,caller,team,vertical,txns,fee_paid,enrollments
 2026-12-08,S Isra Anjum,ID Closures - Mudasir,Team Darshan,1,3000.0,1
 2026-12-08,Shaziya Khan,Elite,Team Uzair,2,51933.48,1
 2026-12-08,Shikha Chahar,Changemakers,Team Mayur,3,70133.0,1
-2026-12-08,Shivani Sharma,US accounting closures - Deepanshi,Team Deepanshi,2,57019.0,1
-2026-12-08,Shruti Sharma,US accounting closures - Deepanshi,Team Deepanshi,1,3000.0,1
-2026-12-08,Shubham,US accounting closures - Sana,Team Uzair,1,42780.0,1
+2026-12-08,Shivani Sharma,US accounting - Central team,Central team,2,57019.0,1
+2026-12-08,Shruti Sharma,US accounting - Central team,Central team,1,3000.0,1
+2026-12-08,Shubham,US ACC-Counsellors,Team Uzair,1,42780.0,1
 2026-12-08,Shweta Pal,SA - Aditya,Team Anmol,2,48767.38,1
 2026-12-08,Simran Kapoor,Corporate law - Anas,Team Uzair,1,5000.0,1
 2026-12-08,Somya Sharma,US accounting closures - Sana,Team Uzair,1,50605.0,1
@@ -6529,3 +6528,194 @@ date,caller,team,vertical,txns,fee_paid,enrollments
 2026-12-08,Vrinda Singh,CD - Community,Team Abhipsha,1,2000.0,1
 2026-12-08,Yamini Hitesh Billore,Changemakers,Team Mayur,6,169861.86,0
 2026-12-08,Yashika Bajpai,Women ai,Team Anmol,3,46929.93,1
+2026-12-09,Abhinandan Joshi,US accounting closures - Sana,Team Uzair,1,3000.0,1
+2026-12-09,Aisha Sami,Changemakers,Team Mayur,4,128530.61,1
+2026-12-09,Aleena Khan,SA - Shivam,Team Anmol,2,93667.58,0
+2026-12-09,Aman Robin Ramteke,ID Closure - Chandan,Team Darshan,1,3000.0,1
+2026-12-09,Anita Sharma,Corporate law - Jyoti,Team Uzair,2,82516.8,0
+2026-12-09,Ankita Srivastava,Women ai,Team Anmol,2,67304.0,1
+2026-12-09,Anurita Shukla,SA - Shivam,Team Anmol,4,164644.29,0
+2026-12-09,Ayush Sanjay Naik,Corporate law - Anas,Team Uzair,2,51594.84,1
+2026-12-09,Chandan Singh,ID Closure - Chandan,Team Darshan,2,107803.2,1
+2026-12-09,Chandana Shivanand,SA - Aditya,Team Anmol,1,23000.0,1
+2026-12-09,Dheeraj Rawat,SA - Aditya,Team Anmol,4,165196.01,0
+2026-12-09,Dipak Kumar Verma,Changemakers,Team Mayur,1,59974.9,0
+2026-12-09,Direct,Direct,Direct,268,47184.0,16
+2026-12-09,Himanshi,Changemakers,Team Mayur,4,173698.88,0
+2026-12-09,Jatin Prajapati,US accounting closures - Sana,Team Uzair,1,999.0,1
+2026-12-09,Kanika Verma,Changemakers,Team Mayur,3,160390.3,0
+2026-12-09,Masooma Akbar Ali,Corporate law - Jyoti,Team Uzair,2,6000.0,2
+2026-12-09,Mayank,SA - Shivam,Team Anmol,4,222302.02,0
+2026-12-09,Medha Dwivedi,US accounting closures - Sana,Team Uzair,1,3000.0,1
+2026-12-09,Mimansa Chandra,SA - Aditya,Team Anmol,4,157588.24,0
+2026-12-09,Muskan Thakur,Corporate law - Jyoti,Team Uzair,1,3000.0,1
+2026-12-09,Nikita Agarwal,Women ai,Team Anmol,4,108742.33,1
+2026-12-09,Piyush Singh,Elite,Team Uzair,1,49912.0,0
+2026-12-09,Prateeksha Singh Dhakre,ID Closures - Mudasir,Team Darshan,1,3000.0,1
+2026-12-09,Prawal Singh,Changemakers,Team Mayur,2,60911.01,0
+2026-12-09,Priyanka Pandey,Corporate law - Jyoti,Team Uzair,1,3000.0,1
+2026-12-09,Rahul Kumar,SA - Aditya,Team Anmol,6,299077.61,1
+2026-12-09,Rashi Bindal,Corporate law - Anas,Team Uzair,2,4000.0,2
+2026-12-09,Shaziya Khan,Elite,Team Uzair,1,93999.81,0
+2026-12-09,Shikha Chahar,Changemakers,Team Mayur,3,170357.06,0
+2026-12-09,Shweta Pal,SA - Aditya,Team Anmol,1,49000.0,0
+2026-12-09,Simran Kapoor,Corporate law - Anas,Team Uzair,1,48594.84,0
+2026-12-09,Suhail Showkat,Elite,Team Uzair,1,3000.0,1
+2026-12-09,Vedahi Rana,Changemakers,Team Mayur,1,4000.0,0
+2026-12-09,Yamini Hitesh Billore,Changemakers,Team Mayur,3,137200.18,0
+2026-12-09,Yashika Bajpai,Women ai,Team Anmol,2,33726.0,0
+2026-12-10,Abhishek Sarangi,Academic writing,Siddhant,1,43174.25,0
+2026-12-10,Aditya Chugh,SA - Aditya,Team Anmol,1,9941.29,0
+2026-12-10,Aisha Sami,Changemakers,Team Mayur,2,70781.0,0
+2026-12-10,Aleena Khan,SA - Shivam,Team Anmol,3,66835.0,0
+2026-12-10,Aman Saxena,US accounting closures - Sana,Team Uzair,1,3000.0,1
+2026-12-10,Ankita Srivastava,Women ai,Team Anmol,3,85765.58,0
+2026-12-10,Anurita Shukla,SA - Shivam,Team Anmol,4,147652.0,1
+2026-12-10,Anushka Ghosh,ID Closure - Chandan,Team Darshan,1,20000.0,0
+2026-12-10,Atharv Rathore,Indore office sales team,Central team,1,3000.0,1
+2026-12-10,Ayush Sanjay Naik,Corporate law - Anas,Team Uzair,2,97629.84,0
+2026-12-10,Bhumika Bhatt,US accounting - Central team,Central team,1,40568.0,0
+2026-12-10,Chandan Singh,ID Closure - Chandan,Team Darshan,1,63000.0,1
+2026-12-10,Chhavee Jadam,Corporate law - Anas,Team Uzair,2,55605.0,1
+2026-12-10,Deepak Kumar,Corporate law - Jyoti,Team Uzair,2,6000.0,2
+2026-12-10,Dheeraj Rawat,SA - Aditya,Team Anmol,5,197938.39,0
+2026-12-10,Dibya Shankar Jha,ID - Anmol,Team Anmol,2,63333.0,1
+2026-12-10,Dipak Kumar Verma,Changemakers,Team Mayur,2,92216.0,0
+2026-12-10,Direct,Direct,Direct,219,33300.0,0
+2026-12-10,Himanshi,Changemakers,Team Mayur,2,102216.4,0
+2026-12-10,Jyoti Mishra,Corporate law - Jyoti,Team Uzair,1,3000.0,1
+2026-12-10,Kanika Verma,Changemakers,Team Mayur,3,108103.95,0
+2026-12-10,Manoj Singh Chouhan,Corporate law - Jyoti,Team Uzair,1,50081.0,0
+2026-12-10,Masooma Akbar Ali,Corporate law - Jyoti,Team Uzair,2,101891.58,1
+2026-12-10,Mayank,SA - Shivam,Team Anmol,2,50173.15,0
+2026-12-10,Medha Dwivedi,US accounting closures - Sana,Team Uzair,1,49102.8,1
+2026-12-10,Mimansa Chandra,SA - Aditya,Team Anmol,3,130542.23,0
+2026-12-10,Muskan Thakur,Corporate law - Jyoti,Team Uzair,2,56449.26,1
+2026-12-10,Nikita Agarwal,Women ai,Team Anmol,2,77887.2,1
+2026-12-10,Piyush Singh,Elite,Team Uzair,1,49912.0,0
+2026-12-10,Poorvi Shrivastava,ID Closures - Mudasir,Team Darshan,2,13000.0,1
+2026-12-10,Prateeksha Singh Dhakre,ID Closures - Mudasir,Team Darshan,1,17787.6,0
+2026-12-10,Pratishta Yadav,Elite,Team Uzair,1,51324.47,1
+2026-12-10,Prawal Singh,Changemakers,Team Mayur,4,180335.88,0
+2026-12-10,Priya Singh,Elite,Team Uzair,1,3000.0,1
+2026-12-10,Priyanka Pandey,Corporate law - Jyoti,Team Uzair,1,5000.0,1
+2026-12-10,Radhika Agrawal,CD - Community,Team Abhipsha,1,2000.0,1
+2026-12-10,Rahul Kumar,SA - Aditya,Team Anmol,2,44692.58,1
+2026-12-10,S Isra Anjum,ID Closures - Mudasir,Team Darshan,1,18000.0,0
+2026-12-10,Sakshi Gureja,US accounting closures - Sana,Team Uzair,1,3000.0,1
+2026-12-10,Shikha Chahar,Changemakers,Team Mayur,2,45459.0,0
+2026-12-10,Shivam Sharma,SA - Shivam,Team Anmol,1,6093.24,0
+2026-12-10,Shweta Pal,SA - Aditya,Team Anmol,2,69800.0,0
+2026-12-10,Simran Kapoor,Corporate law - Anas,Team Uzair,1,80427.0,0
+2026-12-10,Sonali Singh,Elite,Team Uzair,1,52000.0,0
+2026-12-10,Swalpi Singh,US accounting closures - Sana,Team Uzair,1,49732.0,1
+2026-12-10,Swati Jha,Elite,Team Uzair,1,3000.0,1
+2026-12-10,Vedahi Rana,Changemakers,Team Mayur,1,49500.0,0
+2026-12-10,Yamini Hitesh Billore,Changemakers,Team Mayur,2,28200.0,1
+2026-12-10,Yashika Bajpai,Women ai,Team Anmol,2,68670.0,0
+2026-12-11,Abhishek Sarangi,Academic writing,Siddhant,1,3000.0,1
+2026-12-11,Aisha Sami,Changemakers,Team Mayur,4,159185.28,1
+2026-12-11,Aleena Khan,SA - Shivam,Team Anmol,3,132260.15,1
+2026-12-11,Anita Sharma,Corporate law - Jyoti,Team Uzair,1,35404.0,0
+2026-12-11,Anurita Shukla,SA - Shivam,Team Anmol,1,21300.0,0
+2026-12-11,Ashish,Corporate law - Jyoti,Team Uzair,1,49912.0,1
+2026-12-11,Chhavee Jadam,Corporate law - Anas,Team Uzair,1,52830.19,0
+2026-12-11,Deepak Kumar,Corporate law - Jyoti,Team Uzair,1,49200.0,0
+2026-12-11,Deepak Kumar Singh,ID - Anmol,Team Anmol,1,3000.0,1
+2026-12-11,Devika Singh,Changemakers,Team Mayur,1,47115.0,0
+2026-12-11,Dimple Agarwal,Corporate law - Jyoti,Team Uzair,1,5000.0,1
+2026-12-11,Dipak Kumar Verma,Changemakers,Team Mayur,2,55068.0,0
+2026-12-11,Direct,Direct,Direct,264,33169.0,0
+2026-12-11,Jyoti Kumari,Academic writing,Siddhant,1,34372.0,0
+2026-12-11,Kanika Verma,Changemakers,Team Mayur,2,56672.36,0
+2026-12-11,Khushboo Chauhan,Corporate law - Anas,Team Uzair,1,3000.0,1
+2026-12-11,Malka Sanober Reyaz,US accounting closures - Sana,Team Uzair,1,49548.0,1
+2026-12-11,Masooma Akbar Ali,Corporate law - Jyoti,Team Uzair,2,44880.0,1
+2026-12-11,Mayank,SA - Shivam,Team Anmol,1,47414.67,0
+2026-12-11,Mimansa Chandra,SA - Aditya,Team Anmol,2,44000.0,0
+2026-12-11,Mudasir Zahoor,ID Closures - Mudasir,Team Darshan,1,3000.0,1
+2026-12-11,Mukund Khandelwal,US accounting - Central team,Central team,1,3000.0,1
+2026-12-11,Muskan Thakur,Corporate law - Jyoti,Team Uzair,1,50605.0,0
+2026-12-11,Piyush Singh,Elite,Team Uzair,1,45870.0,0
+2026-12-11,Pooja Sonaniya,Corporate law - Jyoti,Team Uzair,1,3000.0,1
+2026-12-11,Prateeksha Singh Dhakre,ID Closures - Mudasir,Team Darshan,3,65690.2,1
+2026-12-11,Prawal Singh,Changemakers,Team Mayur,3,135130.68,0
+2026-12-11,Rahul Kumar,SA - Aditya,Team Anmol,2,38950.0,0
+2026-12-11,Rashi Bindal,Corporate law - Anas,Team Uzair,2,23000.0,1
+2026-12-11,S Isra Anjum,ID Closures - Mudasir,Team Darshan,1,57000.0,0
+2026-12-11,Shikha Chahar,Changemakers,Team Mayur,4,140418.0,1
+2026-12-11,Shweta Pal,SA - Aditya,Team Anmol,2,63881.0,0
+2026-12-11,Swati Jha,Elite,Team Uzair,2,54750.0,1
+2026-12-11,Vedahi Rana,Changemakers,Team Mayur,2,65386.58,0
+2026-12-11,Yamini Hitesh Billore,Changemakers,Team Mayur,3,102881.04,0
+2026-12-11,Yashika Bajpai,Women ai,Team Anmol,2,37443.0,0
+2026-12-12,Aman Saxena,US accounting closures - Sana,Team Uzair,1,46985.0,0
+2026-12-12,Anurita Shukla,SA - Shivam,Team Anmol,1,41216.0,0
+2026-12-12,Dheeraj Rawat,SA - Aditya,Team Anmol,2,42097.32,0
+2026-12-12,Direct,Direct,Direct,260,37397.0,1
+2026-12-12,Khushboo Chauhan,Corporate law - Anas,Team Uzair,1,52000.0,0
+2026-12-12,Malka Sanober Reyaz,US accounting closures - Sana,Team Uzair,1,3000.0,1
+2026-12-12,Mayank,SA - Shivam,Team Anmol,1,54474.75,0
+2026-12-12,Nikita Agarwal,Women ai,Team Anmol,1,40658.0,0
+2026-12-12,Nitika Malik,Criminal - Community,Team Abhipsha,1,2000.0,1
+2026-12-12,Pratishta Yadav,Elite,Team Uzair,1,19528.0,0
+2026-12-12,Rashi Bindal,Corporate law - Anas,Team Uzair,4,129182.41,1
+2026-12-12,Rohit Agarwal,Elite,Team Uzair,1,3000.0,1
+2026-12-12,Shikha Chahar,Changemakers,Team Mayur,2,67987.79,0
+2026-12-12,Simran Kapoor,Corporate law - Anas,Team Uzair,1,50796.0,1
+2026-12-12,Suhail Showkat,Elite,Team Uzair,1,3000.0,1
+2026-12-12,Swati Jha,Elite,Team Uzair,1,3000.0,1
+2026-12-13,Abhishek Sarangi,Academic writing,Siddhant,1,7767.0,0
+2026-12-13,Ankita Srivastava,Women ai,Team Anmol,1,10494.68,0
+2026-12-13,Anurita Shukla,SA - Shivam,Team Anmol,1,3000.0,1
+2026-12-13,Bootcamp - Direct,Bootcamp - Direct,Bootcamp - Direct,142,426000.0,142
+2026-12-13,Deepak Kumar,Corporate law - Jyoti,Team Uzair,1,16069.3,0
+2026-12-13,Devika Singh,Changemakers,Team Mayur,1,20812.66,0
+2026-12-13,Direct,Direct,Direct,356,205100.0,68
+2026-12-13,Mimansa Chandra,SA - Aditya,Team Anmol,2,59663.89,0
+2026-12-13,Pratishta Yadav,Elite,Team Uzair,1,3000.0,1
+2026-12-13,Shaziya Khan,Elite,Team Uzair,1,3000.0,1
+2026-12-13,Shikha Chahar,Changemakers,Team Mayur,1,48600.0,0
+2026-12-13,Sonali Singh,Elite,Team Uzair,1,48310.01,1
+2026-12-14,Aisha Sami,Changemakers,Team Mayur,3,146744.6,0
+2026-12-14,Aleena Khan,SA - Shivam,Team Anmol,1,8500.0,0
+2026-12-14,Anita Sharma,Corporate law - Jyoti,Team Uzair,1,3000.0,1
+2026-12-14,Ankita Srivastava,Women ai,Team Anmol,2,84326.54,0
+2026-12-14,Anurita Shukla,SA - Shivam,Team Anmol,1,46035.0,0
+2026-12-14,Atharv Rathore,Indore office sales team,Central team,2,28000.0,1
+2026-12-14,Bootcamp - Direct,Bootcamp - Direct,Bootcamp - Direct,25,75000.0,25
+2026-12-14,Chandan Singh,ID Closure - Chandan,Team Darshan,1,30000.0,0
+2026-12-14,Chhavee Jadam,Corporate law - Anas,Team Uzair,1,3000.0,1
+2026-12-14,Deepak Kumar,Corporate law - Jyoti,Team Uzair,1,49999.0,0
+2026-12-14,Devika Singh,Changemakers,Team Mayur,2,61037.64,0
+2026-12-14,Dimple Agarwal,Corporate law - Jyoti,Team Uzair,1,46563.0,0
+2026-12-14,Dipak Kumar Verma,Changemakers,Team Mayur,3,145958.0,0
+2026-12-14,Direct,Direct,Direct,117,16795.0,2
+2026-12-14,Direct,Lead Details not Available,Direct,1,3000.0,0
+2026-12-14,Gagandeep Kaur Saluja,ID - Community,Team Garima,1,3000.0,1
+2026-12-14,Himanshi,Changemakers,Team Mayur,2,103520.56,1
+2026-12-14,Kanika Verma,Changemakers,Team Mayur,3,148817.92,0
+2026-12-14,Mayank,SA - Shivam,Team Anmol,6,239803.42,3
+2026-12-14,Mimansa Chandra,SA - Aditya,Team Anmol,1,40000.0,0
+2026-12-14,Mudasir Zahoor,ID Closures - Mudasir,Team Darshan,1,48758.25,0
+2026-12-14,Mukund Khandelwal,US accounting - Central team,Central team,2,106045.66,1
+2026-12-14,Nikita Agarwal,Women ai,Team Anmol,3,125173.89,1
+2026-12-14,Nitika Malik,Criminal - Community,Team Abhipsha,1,2000.0,1
+2026-12-14,Piyush Singh,Elite,Team Uzair,1,3000.0,1
+2026-12-14,Pratishta Yadav,Elite,Team Uzair,1,46192.02,0
+2026-12-14,Priya Singh,Elite,Team Uzair,1,3000.0,1
+2026-12-14,Rahul Kumar,SA - Aditya,Team Anmol,6,110581.66,2
+2026-12-14,Rashi Bindal,Corporate law - Anas,Team Uzair,1,50550.0,0
+2026-12-14,Rohit Agarwal,Elite,Team Uzair,1,48162.0,1
+2026-12-14,S Isra Anjum,ID Closures - Mudasir,Team Darshan,1,3000.0,1
+2026-12-14,Sadiya Naseer,Corporate law - Anas,Team Uzair,1,49102.8,1
+2026-12-14,Sampark kumar setia,Criminal - Community,Team Abhipsha,1,2000.0,1
+2026-12-14,Shikha Chahar,Changemakers,Team Mayur,4,185101.09,1
+2026-12-14,Shweta Pal,SA - Aditya,Team Anmol,4,105627.6,0
+2026-12-14,Somya Sharma,US accounting closures - Sana,Team Uzair,1,3000.0,1
+2026-12-14,Sruthy George,Criminal - Community,Team Abhipsha,1,2000.0,1
+2026-12-14,Swalpi Singh,US accounting closures - Sana,Team Uzair,1,49445.0,1
+2026-12-14,Swati Jha,Elite,Team Uzair,1,61882.0,0
+2026-12-14,Vedahi Rana,Changemakers,Team Mayur,3,151319.86,0
+2026-12-14,Yamini Hitesh Billore,Changemakers,Team Mayur,1,46800.0,0
+2026-12-14,Yashika Bajpai,Women ai,Team Anmol,1,3000.0,1
