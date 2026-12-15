@@ -15,6 +15,9 @@ on:
       dry_run:
         description: Only count, do not write
         default: "true"
+      append_from:
+        description: 'Gap fill only, e.g. {"Sheet1": 368}: rows from that row number on are written there, other tabs skipped'
+        default: ""
 jobs:
   copy:
     runs-on: ubuntu-latest
@@ -27,6 +30,7 @@ jobs:
           ZS_SETUP_TOKEN: ${{ secrets.ZS_SETUP_TOKEN }}
           JOB: ${{ inputs.job }}
           DRY: ${{ inputs.dry_run }}
+          APPEND_FROM: ${{ inputs.append_from }}
         run: |
           python3 - <<'PY'
           import json, os, time, urllib.request, urllib.parse
@@ -44,6 +48,7 @@ jobs:
           }
           job = JOBS[os.environ["JOB"].strip()]
           dry = os.environ["DRY"].strip().lower() == "true"
+          append = json.loads(os.environ.get("APPEND_FROM", "").strip() or "{}")
           tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", urllib.parse.urlencode({
               "grant_type": "refresh_token", "refresh_token": os.environ["GOOGLE_OAUTH_REFRESH_TOKEN"].strip(),
               "client_id": os.environ["GOOGLE_OAUTH_CLIENT_ID"].strip(),
@@ -63,6 +68,7 @@ jobs:
               headers={"Authorization": "Bearer " + tok})))
           titles = [x["properties"]["title"] for x in meta["sheets"]]
           for tab, rng, chunk in job["tabs"]:
+              if append and tab not in append: continue
               if tab.endswith("*"):
                   tab = next((t for t in titles if tab[:-1] in t), None)
                   if tab is None: print("tab not in the Google sheet any more - skipped"); continue
@@ -73,8 +79,12 @@ jobs:
               width = max((len(r) for r in rows), default=0)
               rows = [r + [""] * (width - len(r)) for r in rows]
               print(f"{tab}: {len(rows)} rows x {width} columns")
+              first = int(append.get(tab, 1))
+              if append: print(f"  gap: rows {first}-{len(rows)} ({max(len(rows) - first + 1, 0)} rows)")
               if dry: continue
-              for i in range(0, max(len(rows), 1), chunk):
-                  res = post({"resource": job["zoho"], "worksheet": tab, "rows": rows[i:i + chunk], "start_row": i + 1, "clear": i == 0})
+              for i in range(first - 1, max(len(rows), 1), chunk):
+                  if i >= len(rows): break
+                  res = post({"resource": job["zoho"], "worksheet": tab, "rows": rows[i:i + chunk], "start_row": i + 1,
+                              "clear": i == 0 and not append})
                   print(f"  rows {i + 1}-{i + len(rows[i:i + chunk])}: {res.get('ok')}")
           PY
