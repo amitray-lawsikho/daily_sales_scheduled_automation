@@ -37,7 +37,7 @@ jobs:
                    "tabs": [("Sheet1", "A1:K", 500), ("Log", "A1:C", 60), ("Sheet8", "A1:Z", 500)]},
             "elite": {"google": "1aTY_O9WpCbLlkjRkp0U74-uWvn6DHoK9YPGiWhIPQ6o", "zoho": "lkmyqfba2b24bb87c43789cce98c990b04202",
                       "tabs": [("Sheet1", "A1:N", 500), ("BASE DATA", "A1:Q1", 500), ("MIS", "A1:A1", 500),
-                               ("Detail518*", "A1:AJ", 500), ("Detail513*", "A1:AJ", 500), ("Elite New Fup", "A1:AA", 500),
+                               ("Elite New Fup", "A1:AA", 500),
                                ("Pivot Table 3", "A1:A1", 500), ("Current Month FLP", "A1:Q", 500),
                                ("Copy of Current Month FLP", "A1:Q", 500), ("Current month enrollments", "A1:M", 500),
                                ("Detail328", "A1:AJ", 500)]},
@@ -64,7 +64,8 @@ jobs:
           titles = [x["properties"]["title"] for x in meta["sheets"]]
           for tab, rng, chunk in job["tabs"]:
               if tab.endswith("*"):
-                  tab = next(t for t in titles if tab[:-1] in t)
+                  tab = next((t for t in titles if tab[:-1] in t), None)
+                  if tab is None: print("tab not in the Google sheet any more - skipped"); continue
               q = urllib.parse.quote("'" + tab.replace("'", "''") + "'!" + rng)
               req = urllib.request.Request(f"https://sheets.googleapis.com/v4/spreadsheets/{job['google']}/values/{q}",
                                            headers={"Authorization": "Bearer " + tok})
