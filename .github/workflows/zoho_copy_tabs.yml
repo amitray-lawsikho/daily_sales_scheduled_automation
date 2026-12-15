@@ -1,0 +1,65 @@
+name: Zoho copy of live-sheet tabs (one-off)
+# One-off copies (Amit, 15 Dec 2026) for the live sheets that move to Zoho: reads tabs of the Google sheet (values as shown) and
+# writes them into the Zoho copy through the zoho-sheets edge function (?action=copytab). Google is only read. No row is
+# printed: only counts. Formula tabs (pivots, Base Data, ...) are rebuilt in Zoho separately, so they are not copied here.
+#   indore : Followup / Discovery / Roadmap Created LSQ Live Sheet of Team Indore Office -> Combined Data
+#   hp     : High priority Live Lead Transfers (Elite Counsellors) -> Sheet1, Log, Sheet8 (values; its lookups are set after)
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: indore or hp
+        default: indore
+      dry_run:
+        description: Only count, do not write
+        default: "true"
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read Google, write Zoho
+        env:
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+          ZS_SETUP_TOKEN: ${{ secrets.ZS_SETUP_TOKEN }}
+          JOB: ${{ inputs.job }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.parse
+          JOBS = {
+            "indore": {"google": "1_bNVvTu0-ms8QJ_JKox8qy3aUt_UZWgk1aCmEjqrN8M", "zoho": "lkmyqdeaee443bbbf4f8bb8b3d72825576c27",
+                       "tabs": [("Combined Data", "A1:L", 500)]},
+            "hp": {"google": "1rMkcaLBki5vyNRkl-RAz9gCNp4O20wD1Ku5Cdi4Bd_M", "zoho": "y2fj874c8497061e941c980ccc3edb0ac1c60",
+                   "tabs": [("Sheet1", "A1:K", 500), ("Log", "A1:C", 60), ("Sheet8", "A1:Z", 500)]},
+          }
+          job = JOBS[os.environ["JOB"].strip()]
+          dry = os.environ["DRY"].strip().lower() == "true"
+          tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", urllib.parse.urlencode({
+              "grant_type": "refresh_token", "refresh_token": os.environ["GOOGLE_OAUTH_REFRESH_TOKEN"].strip(),
+              "client_id": os.environ["GOOGLE_OAUTH_CLIENT_ID"].strip(),
+              "client_secret": os.environ["GOOGLE_OAUTH_CLIENT_SECRET"].strip()}).encode()))["access_token"]
+          def post(body):
+              for i in range(4):
+                  try:
+                      r = urllib.request.Request("https://ybkldfcilvibryoxcuvq.supabase.co/functions/v1/zoho-sheets?action=copytab",
+                          data=json.dumps(body).encode(), headers={"Content-Type": "application/json",
+                          "x-zs-token": os.environ["ZS_SETUP_TOKEN"].strip()})
+                      return json.load(urllib.request.urlopen(r, timeout=300))
+                  except Exception as e:
+                      print("  retry after:", str(e)[:120]); time.sleep(10 * (i + 1))
+              raise SystemExit("Zoho write failed 4 times")
+          for tab, rng, chunk in job["tabs"]:
+              q = urllib.parse.quote(f"'{tab}'!{rng}")
+              req = urllib.request.Request(f"https://sheets.googleapis.com/v4/spreadsheets/{job['google']}/values/{q}",
+                                           headers={"Authorization": "Bearer " + tok})
+              rows = json.load(urllib.request.urlopen(req)).get("values", [])
+              width = max((len(r) for r in rows), default=0)
+              rows = [r + [""] * (width - len(r)) for r in rows]
+              print(f"{tab}: {len(rows)} rows x {width} columns")
+              if dry: continue
+              for i in range(0, max(len(rows), 1), chunk):
+                  res = post({"resource": job["zoho"], "worksheet": tab, "rows": rows[i:i + chunk], "start_row": i + 1, "clear": i == 0})
+                  print(f"  rows {i + 1}-{i + len(rows[i:i + chunk])}: {res.get('ok')}")
+          PY
