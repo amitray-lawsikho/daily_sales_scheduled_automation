@@ -6,11 +6,13 @@ name: Zoho copy of live-sheet tabs (one-off)
 #   hp     : High priority Live Lead Transfers (Elite Counsellors) -> Sheet1, Log, Sheet8 (values; its lookups are set after)
 #   elite  : Elite Live Follow Up Sheet -> every tab in Google's order (values; BASE DATA / MIS / Pivot Table 3 / the FLP
 #            formulas are rebuilt in Zoho after). A tab name ending in * is matched by the text it contains (names with odd characters).
+#   monthwise: team_members_data_amit > MonthwiseTeamList, whole tab replaced by Google's (Amit, 18 Dec 2026). Target is sent as a
+#            plain number and Month as YYYY-MM-DD, so Zoho cannot read 01/12 as 12 January.
 on:
   workflow_dispatch:
     inputs:
       job:
-        description: indore, hp or elite
+        description: indore, hp, elite or monthwise
         default: indore
       dry_run:
         description: Only count, do not write
@@ -45,6 +47,8 @@ jobs:
                                ("Pivot Table 3", "A1:A1", 500), ("Current Month FLP", "A1:Q", 500),
                                ("Copy of Current Month FLP", "A1:Q", 500), ("Current month enrollments", "A1:M", 500),
                                ("Detail328", "A1:AJ", 500)]},
+            "monthwise": {"google": "1OHn0KIS01NzmOiEID12j11G4ZhzeCiSe1X5KKNpLXns", "zoho": "ngu72b10445755b4949b39df7a88b5a2ff99d",
+                          "tabs": [("MonthwiseTeamList", "A1:I", 1000)], "fix": "monthwise"},
           }
           job = JOBS[os.environ["JOB"].strip()]
           dry = os.environ["DRY"].strip().lower() == "true"
@@ -78,6 +82,14 @@ jobs:
               rows = json.load(urllib.request.urlopen(req)).get("values", [])
               width = max((len(r) for r in rows), default=0)
               rows = [r + [""] * (width - len(r)) for r in rows]
+              if job.get("fix") == "monthwise":
+                  import datetime, re
+                  h = rows[0]; ti, mi = h.index("Target"), h.index("Month")
+                  for r in rows[1:]:
+                      r[ti] = str(r[ti]).replace(",", "").strip()
+                      m = str(r[mi]).strip()
+                      if re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", m):
+                          r[mi] = datetime.datetime.strptime(m, "%d/%m/%Y").strftime("%Y-%m-%d")
               print(f"{tab}: {len(rows)} rows x {width} columns")
               first = int(append.get(tab, 1))
               if append: print(f"  gap: rows {first}-{len(rows)} ({max(len(rows) - first + 1, 0)} rows)")
