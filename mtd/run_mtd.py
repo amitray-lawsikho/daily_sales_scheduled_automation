@@ -189,11 +189,15 @@ def anomaly_items(anom, rest, tot_rows):
     if len(tf):
         items.append((f"txtfee:{len(tf)}:{round(float(tf['fee'].sum()), 2)}", f"{len(tf)} fee value(s) stored as text ({rs(tf['fee'].sum())}) — parsed and INCLUDED per the Oct rule; ops may want to fix at source."))
     n, rows, s, same = anom['dup']
+    # same-amount duplicates the user confirmed as genuine (config confirmed_duplicate_txn_ids) are not raised again
+    ok_ids = set(load_cfg().get('confirmed_duplicate_txn_ids', []))
+    same_ids = [i for i in anom.get('dup_same_ids', []) if i not in ok_ids]
+    same = len(same_ids) if 'dup_same_ids' in anom else same
     if same:
-        items.append((f'dup_same:{same}', f"{same} duplicate Transaction ID(s) carry the SAME amount on both rows — genuine two-course bookings or double entry? (counted per split-transaction rule)"))
+        items.append((f'dup_same:{",".join(same_ids) or same}', f"{same} duplicate Transaction ID(s) carry the SAME amount on both rows — genuine two-course bookings or double entry? (counted per split-transaction rule)"))
     if anom['neg']:
         items.append((f"neg:{anom['neg']}", f"{anom['neg']} negative fee row(s) — refunds? Counted as-is."))
-    if anom['enr_ids'][0] != anom['enr_ids'][1]:
+    if anom['enr_ids'][0] - anom['enr_ids'][1] > len(ok_ids & set(anom.get('dup_same_ids', []))):
         items.append((f"enr_ids:{anom['enr_ids']}", f"'New enrollment' rows {anom['enr_ids'][0]} vs unique txn IDs {anom['enr_ids'][1]} — possible double-counted enrollment."))
     tmm = anom['team_mismatch']
     tmm = tmm[[c not in ('Direct', 'Bootcamp - Direct') for c, _, _ in tmm.index]] if len(tmm) else tmm

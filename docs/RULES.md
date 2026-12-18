@@ -44,6 +44,10 @@ logs. These carried over from the Cowork project unchanged. This file records wh
   the Claude session (PDF), Gmail (brief + GitHub link) and the repo `reports/YYYY-MM/`.
   Anomalies use the defaults and are asked as questions in the brief.
 
+- **18 Dec 2026: duplicate Elite rows confirmed genuine (user: "Keep both rows").** SBIN326342337304
+  (8 Dec, Pratishta Yadav, Rs 60,300 ×2) and pay_UCFyTeQX5e3Zsi (15 Dec, Piyush Singh, Rs 1,500 ×2)
+  both stay counted. They are listed in `confirmed_duplicate_txn_ids` in config/monthly_sheets.json and no longer flagged.
+
 ## Open items carried from Cowork
 - June 2026 enrollments in history are still on the old (overstated) definition. Upload the June
   2026 workbook to restate.

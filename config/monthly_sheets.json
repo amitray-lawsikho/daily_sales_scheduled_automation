@@ -69,5 +69,10 @@
       30,
       31
     ]
-  }
+  },
+  "confirmed_duplicate_txn_ids": [
+    "SBIN326342337304",
+    "pay_UCFyTeQX5e3Zsi"
+  ],
+  "_confirmed_duplicate_note": "Same-amount duplicate transaction IDs the user confirmed as genuine (18 Dec 2026: keep both rows). Both rows stay counted; they are no longer raised as anomalies."
 }

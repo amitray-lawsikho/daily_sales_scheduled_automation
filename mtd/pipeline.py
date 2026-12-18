@@ -95,6 +95,7 @@ anom = {'unmapped': unmapped, 'txtfee': bd[txtfee][['Date', 'Fee paid', 'fee', C
 wb = b
 dup = wb[wb['Transaction ID'].notna()].groupby('Transaction ID').agg(n=('fee', 'size'), s=('fee', 'sum'), u=('fee', 'nunique'))
 dup = dup[dup.n > 1]; anom['dup'] = (len(dup), int(dup.n.sum()), dup.s.sum(), int((dup.u < dup.n).sum()))
+anom['dup_same_ids'] = sorted(str(i) for i in dup[dup.u < dup.n].index)
 conv = wb[wb['Course'].astype(str).str.contains('convenience|hardcopy|hard copy', case=False, na=False)]
 anom['conv'] = (len(conv), conv.fee.sum())
 anom['teams_unknown'] = sorted(set(wb.team) - set(tm['Team Name'].astype(str).str.strip().replace(ALIAS)) - {'Direct', 'Bootcamp - Direct'})
