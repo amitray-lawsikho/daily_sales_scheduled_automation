@@ -1,0 +1,23 @@
+"""Amit, 17 Dec 2026: report files go to the matching Amit folders in Zoho WorkDrive (Google Drive kept while it lasts)."""
+import json
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+class ZohoUpload(unittest.TestCase):
+    def test_folders_and_paths(self):
+        s = json.loads((ROOT / "config/settings.json").read_text())
+        d = json.loads((ROOT / "config/dsc.json").read_text())
+        self.assertEqual(s["zoho_report_folder_id"], "y2fj8b7e15bd7875e4c55bad8e38619261dab")   # Partwise Data
+        self.assertEqual(d["zoho_folder_id"], "y2fj83b279a30885741e2b8052d27948eed45")          # Daily Sales Check
+        self.assertIn("zoho_upload.upload", (ROOT / "dsc/publish.py").read_text())
+        self.assertIn("publish_zoho", (ROOT / "partwise/__main__.py").read_text())
+        src = (ROOT / "zoho_upload.py").read_text()
+        self.assertIn("CALL_SUPABASE_KEY", src)
+        self.assertNotIn("print(key", src)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -44,7 +44,26 @@ def upload(g, path: str, fid: str) -> str:
 
 
 def publish(paths: list[str]) -> dict:
-    from partwise.sources import Google
-    g = Google()
-    fid = folder_id(g)
-    return {os.path.basename(p): upload(g, p, fid) for p in paths}
+    """Zoho WorkDrive first (the new home), then Google Drive while it lasts. One failing does not stop the other;
+    the run fails only if neither took the files."""
+    import zoho_upload
+    links, errors = {}, []
+    if CFG.get("zoho_folder_id"):
+        try:
+            for p in paths:
+                links[os.path.basename(p)] = zoho_upload.upload(p, CFG["zoho_folder_id"])
+        except Exception as e:
+            errors.append(f"Zoho: {e}")
+            print(f"::warning::Daily Sales Check not uploaded to Zoho: {e}")
+    try:
+        from partwise.sources import Google
+        g = Google()
+        fid = folder_id(g)
+        for p in paths:
+            links.setdefault(os.path.basename(p), upload(g, p, fid))
+    except Exception as e:
+        errors.append(f"Google: {e}")
+        print(f"::warning::Daily Sales Check not uploaded to Google Drive: {e}")
+    if not links:
+        raise RuntimeError("; ".join(errors))
+    return links

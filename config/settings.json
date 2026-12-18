@@ -8,6 +8,9 @@
   "report_title": "{month_name}: Part Wise Performance",
   "_report_note": "Drive folder 'Team performance & Reports > Partwise Data'. One Google Sheet per month, created on the first run and overwritten in place after that (same link).",
 
+  "zoho_report_folder_id": "y2fj8b7e15bd7875e4c55bad8e38619261dab",
+  "_zoho_report_note": "Zoho WorkDrive 'Team performance & Reports > Partwise Data' (Amit, 17 Dec 2026). The month's workbook is uploaded as '<Month>: Part Wise Performance.xlsx', replaced on every run.",
+
   "uzair_live_sheet_id": "1J-BLEl61qHN9cpHGUw2rAcbSN4lzfR5gRo-IN4-WVkw",
   "uzair_folder_id": "1a_U9cDTihhDH7AilZCSMGwn7WewI70R9",
   "_uzair_note": "Live sheet 'Followup / Discovery / Roadmap Created LSQ Live Sheet of Team Uzair'. It is reset each month and the old one is renamed '... LSQ - Team Uzair (<Month>)' in the same folder; past months are read from that copy.",

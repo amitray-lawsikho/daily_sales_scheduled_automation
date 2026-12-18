@@ -164,9 +164,23 @@ def main():
 
     url = None
     if a.publish:
-        from partwise.publish import publish
-        url = publish(S.Google(), month, out, wb)
-        print(f"  {url}")
+        from partwise.publish import publish, publish_zoho
+        errors = []
+        try:
+            url = publish_zoho(month, out)
+            print(f"  Zoho: {url}")
+        except Exception as e:
+            errors.append(f"Zoho: {e}")
+            print(f"::warning::Part Wise not uploaded to Zoho: {e}")
+        try:
+            gurl = publish(S.Google(), month, out, wb)
+            url = url or gurl
+            print(f"  Google: {gurl}")
+        except Exception as e:
+            errors.append(f"Google: {e}")
+            print(f"::warning::Part Wise not uploaded to Google Drive: {e}")
+        if not url:
+            raise SystemExit("; ".join(errors))
 
     gs = os.environ.get("GITHUB_STEP_SUMMARY")
     if gs:

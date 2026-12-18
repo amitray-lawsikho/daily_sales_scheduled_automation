@@ -80,6 +80,13 @@ uploaded to Drive › Team Uzair Performance (Amit) › Daily Sales Check. Data 
   is the dashboards' own refresh call. `output/` holds phone numbers and is git-ignored.
 - Test: `python -m dsc run --offline <folder saved with --save>`; `python -m dsc.schedule --today <date>`.
 
+## Zoho WorkDrive uploads (Amit, 17 Dec 2026)
+
+Part Wise (`<Month> - Part Wise Performance.xlsx` in Team performance & Reports › Partwise Data, `zoho_report_folder_id`)
+and the Daily Sales Check files (Team Uzair Performance (Amit) › Daily Sales Check, `zoho_folder_id`) go to Zoho WorkDrive through
+`zoho_upload.py` → Calling edge function `zoho-sheets?action=upload` (WorkDrive grant `wd_refresh_token` in `zoho.auth`; key sent =
+CALL_SUPABASE_KEY). Same name = replaced. Google Drive uploads continue while Google lasts; a run fails only if neither upload worked.
+
 ## Drive → Zoho copy (`migrate/`, Amit 7 Dec 2026)
 
 The company moves to Zoho. `.github/workflows/drive_to_zoho.yml` (started by hand) copies a Google Drive folder tree into a

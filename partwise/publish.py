@@ -21,6 +21,12 @@ def report_title(month: str) -> str:
     return SETTINGS["report_title"].format(month_name=calendar.month_name[int(month[5:])], month=month)
 
 
+def publish_zoho(month: str, xlsx_path: str) -> str:
+    """The month's workbook into Zoho WorkDrive > Partwise Data, replaced on every run (Amit, 17 Dec 2026)."""
+    import zoho_upload
+    return zoho_upload.upload(xlsx_path, SETTINGS["zoho_report_folder_id"], name=report_title(month).replace(":", " -") + ".xlsx")
+
+
 def find_report(g, month: str) -> dict | None:
     title = report_title(month).replace("'", "\\'")
     hits = g.find(f"'{SETTINGS['report_folder_id']}' in parents and trashed = false and "
