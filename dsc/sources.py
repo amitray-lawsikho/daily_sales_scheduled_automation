@@ -215,7 +215,13 @@ def load_calling(day: date, w: dict, fresh: dict) -> tuple[pd.DataFrame, pd.Data
 def load_google(day: date, w: dict, fresh: dict) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     from partwise.sources import Google, month_bounds
     g = Google()
-    tl = g.tab(TARGETS_SHEET_ID, CFG["targets_tab"])
+    if CFG.get("targets_csv_url"):     # Zoho copy through the read gateway (public tab)
+        import io
+        r = requests.get(CFG["targets_csv_url"], timeout=120)
+        r.raise_for_status()
+        tl = pd.read_csv(io.StringIO(r.content.decode("utf-8")), dtype=str, keep_default_na=False)
+    else:
+        tl = g.tab(TARGETS_SHEET_ID, CFG["targets_tab"])
     if tl is None:
         raise SystemExit(f"Tab {CFG['targets_tab']} not found in the targets sheet.")
     targets = targets_frame(tl)

@@ -18,6 +18,11 @@ class ZohoUpload(unittest.TestCase):
         self.assertIn("CALL_SUPABASE_KEY", src)
         self.assertNotIn("print(key", src)
 
+    def test_targets_from_zoho(self):
+        d = json.loads((ROOT / "config/dsc.json").read_text())
+        self.assertEqual(d["targets_csv_url"], "https://zoho-sheets-mirror.amitray.workers.dev/read/monthwise.csv")
+        self.assertIn('CFG.get("targets_csv_url")', (ROOT / "dsc/sources.py").read_text())
+
 
 if __name__ == "__main__":
     unittest.main()

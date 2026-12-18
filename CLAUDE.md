@@ -70,8 +70,8 @@ uploaded to Drive › Team Uzair Performance (Amit) › Daily Sales Check. Data 
 - Trends: monthly (4 months, month's own team list), part by part (last 7 parts: 1-10, 11-20, 21-end; talk time blank for a part starting before the 60 days of calls Calling Analytics keeps, Amit 25 Nov 2026), daily; follow-ups per caller with a
   High / Medium / Low level vs the team median; the "why" = first funnel step below 75% of the team's top 3.
 - Sources: Revenue Analytics `rev_daily`; Calling Analytics `agent_day`, `calls`, `team_map`, `stage_changes`;
-  Team Uzair LSQ live sheet + monthly copies (stages, 'Follow-up Status'); MonthwiseTeamList in
-  `team_members_data_amit` (targets; Active rows with a Target); BASE DATA (enrolled phones); LSQ for Zipteams.
+  Team Uzair LSQ live sheet + monthly copies (stages, 'Follow-up Status'); MonthwiseTeamList in the Zoho
+  `team_members_data_amit` (targets; Active rows with a Target; read as CSV through the zoho-sheets-mirror gateway `targets_csv_url`, Amit 18 Dec 2026); BASE DATA (enrolled phones); LSQ for Zipteams.
 - Zipteams: "Zipteams Notes" LSQ activity 237, intent in `mx_Custom_1` (HIGH / MODERATE / NEUTRAL / LOW), read with
   the ModifiedOn-margin + window-splitting method of Amit's sales_automation_01 project. Each follow-up takes its
   lead's note within 2 days (Prospect ID match) -> per caller "FU Zip H/M/N/L" and High+Moderate % per part.

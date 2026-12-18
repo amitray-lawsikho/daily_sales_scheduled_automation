@@ -6,6 +6,8 @@
 
   "targets_sheet": "https://docs.google.com/spreadsheets/d/1OHn0KIS01NzmOiEID12j11G4ZhzeCiSe1X5KKNpLXns/edit",
   "targets_tab": "MonthwiseTeamList",
+  "targets_csv_url": "https://zoho-sheets-mirror.amitray.workers.dev/read/monthwise.csv",
+  "_targets_csv_note": "Zoho team_members_data_amit > MonthwiseTeamList (Amit, 18 Dec 2026: edited in Zoho from now on; copied from Google the same day). Without it the Google tab is read.",
   "_targets_note": "team_members_data_amit. Column 'Month' = first of the month (DD/MM/YYYY). Only Status = Active rows with a Target count. Team target = sum of its callers' targets.",
 
   "lead_roles": ["TL", "ATL", "Manager", "AD"],
