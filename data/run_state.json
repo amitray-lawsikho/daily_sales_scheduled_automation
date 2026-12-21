@@ -56,7 +56,8 @@
   ],
   "2026-12": {
     "anomaly_keys": [
-      "txtfee:1:22420.0",
+      "restate:0.0:1:2026-12-14:2",
+      "txtfee:2:64920.44",
       "unplaced:Sreya:ID - Community - Sales",
       "unplaced:Team Karman Kaur:Team Karman Kaur"
     ],
@@ -66,8 +67,8 @@
       89
     ],
     "last_run": {
-      "N": 17,
-      "generated": "18 Dec 2026",
+      "N": 20,
+      "generated": "21 Dec 2026",
       "segments": [
         "Team Uzair"
       ]
