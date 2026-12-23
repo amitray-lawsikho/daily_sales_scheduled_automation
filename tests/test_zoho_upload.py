@@ -26,3 +26,12 @@ class ZohoUpload(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CallsKept(unittest.TestCase):
+    def test_calls_kept_from(self):
+        """Amit, 23 Dec 2026: Calling Analytics keeps calls from the 1st of last month."""
+        from datetime import date
+        from dsc.analysis import calls_kept_from
+        self.assertEqual(calls_kept_from(date(2026, 12, 23)), date(2026, 11, 1))
+        self.assertEqual(calls_kept_from(date(2027, 1, 1)), date(2026, 12, 1))

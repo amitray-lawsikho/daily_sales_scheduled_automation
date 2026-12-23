@@ -116,6 +116,12 @@ def week_start(d: date) -> date:
     return d - timedelta(days=d.weekday())
 
 
+def calls_kept_from(today):
+    """First day Calling Analytics still holds individual calls on `today`: the 1st of the month before."""
+    y, m = (today.year, today.month - 1) if today.month > 1 else (today.year - 1, 12)
+    return date(y, m, 1)
+
+
 def month_parts(day: date, n: int) -> list[tuple[date, date, str]]:
     """The last n parts of the month up to `day`: (first day, last day of the part, label like 'Oct 11-20').
     Parts as in Part Wise: 1-10, 11-20, 21-end of month."""
@@ -574,9 +580,9 @@ def trends(res: Result, data, rev, agent, cday, stages, targets):
     # parts of the month (as in Part Wise: 1-10, 11-20, 21-end), the last N up to the report day.
     # Internally a part is still called a "week" row (week = its first day, week_end = last day used).
     parts = month_parts(D, t.get("parts", 7))
-    # talk time comes from the individual calls, which Calling Analytics keeps for 60 days (Amit, 25 Nov 2026): a part that
-    # starts before that shows no talk time rather than a figure that is too low
-    calls_from = D - timedelta(days=t.get("calls_kept_days", 60) - 1)
+    # talk time comes from the individual calls, which Calling Analytics keeps for the current month and the month before
+    # (Amit, 23 Dec 2026; was 60 days): a part that starts before that shows no talk time rather than a figure that is too low
+    calls_from = calls_kept_from(D + timedelta(days=1))
     wrows, crows = [], []
     for ws, we_full, label in parts:
         we = min(we_full, D)
