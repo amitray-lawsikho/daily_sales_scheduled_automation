@@ -90,6 +90,8 @@ jobs:
                       m = str(r[mi]).strip()
                       if re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", m):
                           r[mi] = datetime.datetime.strptime(m, "%d/%m/%Y").strftime("%Y-%m-%d")
+                  # Zoho's csvdata.set decodes the text once more: a "+" (Team Bootcamp +Anas) would land as a space
+                  rows = [[str(c).replace("+", "%2B") for c in r] for r in rows]
               print(f"{tab}: {len(rows)} rows x {width} columns")
               first = int(append.get(tab, 1))
               if append: print(f"  gap: rows {first}-{len(rows)} ({max(len(rows) - first + 1, 0)} rows)")
